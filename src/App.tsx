@@ -8,7 +8,22 @@ import {
 } from './api/todos'
 import './App.css'
 
+type Theme = 'light' | 'dark'
+
+function readStoredTheme(): Theme {
+  try {
+    const s = localStorage.getItem('theme')
+    if (s === 'light' || s === 'dark') return s
+  } catch {
+    /* ignore */
+  }
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    return 'dark'
+  return 'light'
+}
+
 export default function App() {
+  const [theme, setTheme] = useState<Theme>(readStoredTheme)
   const [todos, setTodos] = useState<Todo[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -21,6 +36,15 @@ export default function App() {
     const list = await fetchTodos()
     setTodos(list)
   }, [])
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      /* ignore */
+    }
+  }, [theme])
 
   useEffect(() => {
     let cancelled = false
@@ -109,7 +133,16 @@ export default function App() {
     <div className="todo-app">
       <header className="todo-app__header">
         <h1 className="todo-app__title">할 일</h1>
-        <p className="todo-app__subtitle">localhost:5000 API와 연동됩니다.</p>
+        <button
+          type="button"
+          className="todo-app__theme-toggle"
+          onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+          aria-label={
+            theme === 'light' ? '어두운 배경으로 전환' : '밝은 배경으로 전환'
+          }
+        >
+          {theme === 'light' ? '어두운 배경' : '밝은 배경'}
+        </button>
       </header>
 
       {error && (

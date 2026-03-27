@@ -18,7 +18,28 @@
 }
 
 .todo-app__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 4px;
+}
+
+.todo-app__theme-toggle {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-app__theme-toggle:hover {
+  border-color: var(--accent-border);
 }
 
 .todo-app__title {
@@ -27,16 +48,14 @@
   margin: 0 0 8px;
 }
 
+.todo-app__header .todo-app__title {
+  margin: 0;
+}
+
 @media (max-width: 1024px) {
   .todo-app__title {
     font-size: 28px;
   }
-}
-
-.todo-app__subtitle {
-  font-size: 15px;
-  color: var(--text);
-  opacity: 0.9;
 }
 
 .todo-app__error {
@@ -51,11 +70,9 @@
   border: 1px solid rgba(220, 38, 38, 0.35);
 }
 
-@media (prefers-color-scheme: dark) {
-  .todo-app__error {
-    background: rgba(248, 113, 113, 0.12);
-    border-color: rgba(248, 113, 113, 0.35);
-  }
+html[data-theme='dark'] .todo-app__error {
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.35);
 }
 
 .todo-app__retry {
@@ -215,8 +232,6 @@
   color: #b91c1c;
 }
 
-@media (prefers-color-scheme: dark) {
-  .todo-app__btn--danger:hover {
-    color: #fca5a5;
-  }
+html[data-theme='dark'] .todo-app__btn--danger:hover {
+  color: #fca5a5;
 }
